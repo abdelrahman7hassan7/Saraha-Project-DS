@@ -25,7 +25,7 @@ public class ProjectDS {
 
 
 //Hanan
-class study {
+public class ProjectDS {
  
   
   public static void main(String[]args){
