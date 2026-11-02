@@ -1,6 +1,7 @@
-import java.util.Arrays;
+//import java.util.Arrays;
 
 //Abdelrahman
+/* 
 public class ProjectDS {
     public static void main(String[] args) {
         int[] numbers = {5, 1, 9, 3};
@@ -18,7 +19,30 @@ public class ProjectDS {
         System.out.println(Arrays.toString(copy));
     }
 }
+    */
 
 //Malak
+//malooka
 
 //Hanan
+public class ProjectDS {
+ 
+  
+  public static void main(String[]args){
+    int []numbers = new int[10];
+      numbers[0]=10;
+      numbers[1]=20;
+      numbers[2]=30;
+      numbers[3]=40;
+      numbers[4]=50;
+      int target=30;
+    
+      for(int i=0;i<numbers.length;i++){
+        if (numbers[i]==target){
+          System.out.println("Target value found at index: " + i);
+          break;
+        }
+      }
+
+    }
+}
