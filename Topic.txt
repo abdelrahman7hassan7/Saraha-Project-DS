@@ -1,0 +1,25 @@
+● Java Basics & Environment Setup 
+
+● Data Structures Introduction
+(Definition, Primitive/Non-Primitive, Linear/Non-Linear, Static/Dynamic)
+
+● Algorithms & Time Complexity
+(Best/Average/Worst, Big O/Ω/Θ, Complexity Analysis)
+
+● Sorting Algorithms
+(Selection, Insertion, Bubble)
+
+● Arrays
+(Concept, Operations, Complexities, Limitations)
+
+● Linked List
+(Structure, Operations, Array vs Linked List)
+
+● Stack (Array Implementation)
+(Operations, Applications)
+
+● Queue (Array Implementation)
+(Operations, Types, Applications)
+
+● Trees
+(Definition, Properties, Depth, Height, Types)
