@@ -1,3 +1,38 @@
+Modified-Saraha is a website that allows you to send messages in an anonymous 
+way, you don’t know any data about the sender except his ID. 
+ 
+● Main class user has: 
+○ ID 
+○ username 
+○ password 
+○ List of Contacts 
+○ Messages - you can add additional helper classes.
+
+- The website should allow the user to:  
+ 
+1. 1register/login 
+2. Add another user in his contacts ONLY if this user sends him a 
+message. 
+3. Remove a contact and you still can see messages between you. 
+4. send a message to another user. 
+5. undo the last sent message. 
+6. search about contact in my contacts (report NOT FOUND  if he doesn’t 
+exist). 
+7. view all contacts of a specific logged user sorted by number of 
+messages between you. 
+8. view all the sent messages from latest to oldest. 
+9. view all the received messages from specific contact. 
+10. put a message in favorites. 
+11. remove the oldest message from favorites. 
+12. view all favorite messages .
+
+- Use suitable data structures for requirements. - Clean and Efficient Code is a must. - You can Use the built in Data Structures Libraries (STLs in Java) - save the data using files: 
+You should read data once at the beginning of your run then do your 
+operations and accessing data structures then save in files at the end of 
+your program *this will consume time and lines of code*
+
+
+
 ● Java Basics & Environment Setup 
 
 ● Data Structures Introduction
