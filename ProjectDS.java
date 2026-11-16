@@ -10,8 +10,12 @@
 // task5-undo the last sent message
 //using stack (lifo)
 import java.util.Stack;
+import java.util.ArrayList;
+
 public class ProjectDS{
     static Stack<Message> sentMessages =new Stack<>();
+    static ArrayList<Message>
+    allMessages = new ArrayList<>();
 
     static class Message{
         int id;
@@ -28,7 +32,7 @@ public class ProjectDS{
 
         }
         public String toString(){
-            return "Message: " + content;
+            return "Message id: " +id + " | sender: " +senderid + " |receiver: " + receiverid + " |content: " + content ;
     }
 }
 
@@ -36,7 +40,8 @@ public class ProjectDS{
 static void sendMessage(int id,int senderid,int receiverid,String content){
     Message message = new Message(id ,senderid,receiverid,content);
     sentMessages.push(message);
-    System.out.println("message sent: " +content);
+    allMessages.add(message);
+    System.out.println("massage sent successfully.");
 }
 //last send message
 static void undoLastMessage(){
@@ -45,7 +50,19 @@ static void undoLastMessage(){
         return;
     }
     Message lastMessage = sentMessages.pop();
-    System.out.println("Message undone:"+lastMessage.content);
+    allMessages.remove(lastMessage);
+    System.out.println("Message undone successfully");
+    System.out.println("deleted:" + lastMessage);
+}
+static void displayMessages(){
+    if (allMessages.isEmpty()){
+        System.out.println(("no messages avaliable."));
+        return;
+    }
+    System.out.println("remaining messages:");
+    for(Message message : allMessages){
+        System.out.println(message);
+    }
 }
 //main methodهجرب 
 public static void main(String[]args){
@@ -56,16 +73,16 @@ public static void main(String[]args){
 
     sendMessage(3,101,104,"good night");
 
-    System.out.println("undo operation:");
+    System.out.println("\nbefore undo:");
+
+    displayMessages();
+
+    System.out.println("\n undo operation:");
 
     undoLastMessage();
 
-    System.out.println("remianding messages:");
+    System.out.println("\nafter undo:");
 
-    for (Message message: sentMessages){
-
-        System.out.println(message);
-    }
-
+    displayMessages();
 }
 }
