@@ -67,6 +67,7 @@ static void displayMessages(){
 //main methodهجرب 
 public static void main(String[]args){
 
+    //task 5
     sendMessage(1,101,102,"hello nada");
 
     sendMessage(2,101,103,"hello mona");
@@ -84,5 +85,57 @@ public static void main(String[]args){
     System.out.println("\nafter undo:");
 
     displayMessages();
+
+    //task6
+    //add contacts
+    contacts.add(new User(101,"hanan"));
+    contacts.add(new User(102,"mona"));
+    contacts.add(new User(103,"hana"));
+
+    //search contact
+    int searchid = 102;
+
+    User result = searchcontact(searchid);
+
+    if(result != null){
+        System.out.println("contact found:");
+        System.out.println(result);
+    }
+    else {
+        System.out.println("contact not found");
+    }
+
+}
+
+
+//task 6 search contaact using linear search
+
+//user class
+static class User{
+    int id;
+    String name;
+
+    User(int id ,String name){
+        this.id = id;
+        this .name = name;
+    }
+    public String tosString(){
+        return "id:" + id + " | name:" + name;
+
+    }
+}
+
+// contact list
+static ArrayList<User> contacts = new ArrayList<>();
+
+//search contact by id
+static User searchcontact(int searchid){
+    for(int i=0; i<contacts.size();i++){
+        if(contacts.get(i).id == searchid){
+            return contacts.get(i);
+        }
+    }
+    return null;
 }
 }
+
