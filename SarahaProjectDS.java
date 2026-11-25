@@ -1,5 +1,37 @@
 //base-----------------------------------------------------------------------------------------------------------------------------------------------------------
 
+import java.util.*;
+
+class Message {
+
+    final int id, senderId, receiverId;
+    final long time;
+    final String text;
+
+    Message(int id, int senderId, int receiverId, long time, String text) {
+        this.id = id;
+        this.senderId = senderId;
+        this.receiverId = receiverId;
+        this.time = time;
+        this.text = text;
+    }
+}
+
+class User {
+
+    final int id;
+    final String username, password;
+    final Set<Integer> contacts = new LinkedHashSet<>();   // contact IDs
+    final List<Message> sent = new ArrayList<>();          // last element = latest (acts as undo stack)
+    final List<Message> received = new ArrayList<>();
+
+    User(int id, String username, String password) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+    }
+}
+
 public class SarahaProjectDS {
 
     public static void main(String[] args) {
