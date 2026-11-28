@@ -15,6 +15,13 @@ class Message {
         this.time = time;
         this.text = text;
     }
+    @Override 
+public String toString() {
+    return "Message ID: " + id +
+           ", Sender: " + senderId +
+           ", Receiver: " + receiverId +
+           ", Text: " + text;
+}
 }
 
 class User {
@@ -39,25 +46,53 @@ public class SarahaProjectDS{
     static ArrayList<Message>
     allMessages = new ArrayList<>();
  static ArrayList<User> contacts = new ArrayList<>();  
-
+ 
 //send message 
 static void sendMessage(int id,int senderid,int receiverid,String content){
-    Message message = new Message(id ,senderid,receiverid,System.currentTimeMillis(),content);
+
+    Message message = new Message(id,senderid,receiverid,System.currentTimeMillis(),content);
+
     sentMessages.push(message);
     allMessages.add(message);
-    System.out.println("massage sent successfully.");
+
+    User sender = searchcontact(senderid);
+
+    if(sender != null){
+        sender.sent.add(message);
+    }
+    User receiver = searchcontact(receiverid);
+
+if(receiver != null){
+    receiver.received.add(message);
+}
+
+    System.out.println("Message sent successfully.");
 }
 
 //last send message
+
 static void undoLastMessage(){
     if(sentMessages.isEmpty()){
         System.out.println("no messages to undo");
         return;
     }
     Message lastMessage = sentMessages.pop();
-    allMessages.remove(lastMessage);
-    System.out.println("Message undone successfully");
-    System.out.println("deleted:" + lastMessage);
+
+allMessages.remove(lastMessage);
+
+User sender = searchcontact(lastMessage.senderId);
+
+if(sender != null){
+    sender.sent.remove(lastMessage);
+}
+User receiver = searchcontact(lastMessage.receiverId);
+
+if(receiver != null){
+    receiver.received.remove(lastMessage);
+}
+
+System.out.println("Message undone successfully");
+System.out.println("deleted: " + lastMessage.text);
 }
 //display message
 static void displayMessages(){
@@ -81,44 +116,90 @@ static User searchcontact(int searchid){
     }
     return null;
 }
+//task7 - sort contacts by number of messages
+static void sortcontactsbymessages(){
+      Collections.sort (contacts,new Comparator<User>(){
+        @Override 
+        public int compare(User u1,User u2){
+           int count1 = u1.sent.size() + u1.received.size();
+           int count2 = u2.sent.size() + u2.received.size();
+           return Integer.compare(count2,count1);
+        }
+    });
+
+
+}
+
 public static void main(String[] args) {
-        System.out.println("\n1) Register  2) Login  0) Exit");
 
-      //task 5
-    sendMessage(1,101,102,"hello nada");
+    System.out.println("\n1) Register  2) Login  0) Exit");
 
-    sendMessage(2,101,103,"hello mona");
+    // Add contacts first
+    contacts.add(new User(101, "hanan", "1234"));
+    contacts.add(new User(102, "mona", "6789"));
+    contacts.add(new User(103, "hana", "4780"));
+    contacts.add(new User(104, "nada", "1234"));
 
-    sendMessage(3,101,104,"good night");
 
+    // Task 5 - Send messages
+    sendMessage(1, 101, 102, "hello nada");
+
+    sendMessage(2, 101, 103, "hello mona");
+
+    sendMessage(3, 101, 104, "good night");
+
+
+    // Display messages before undo
     System.out.println("\nbefore undo:");
 
     displayMessages();
 
-    System.out.println("\n undo operation:");
+
+    // Undo last sent message
+    System.out.println("\nundo operation:");
 
     undoLastMessage();
 
+
+    // Display messages after undo
     System.out.println("\nafter undo:");
 
     displayMessages();
 
-    //add contacts
-    contacts.add(new User(101,"hanan","1234"));
-    contacts.add(new User(102,"mona","6789"));
-    contacts.add(new User(103,"hana","4780"));
 
-     //search contact
+    // Task 7 - Sort contacts by number of messages
+    sortcontactsbymessages();
+
+    System.out.println("\nContacts sorted by number of messages:");
+
+    for (User user : contacts) {
+
+        int totalMessages = user.sent.size() + user.received.size();
+
+        System.out.println(user.username + " : " + totalMessages + " messages");
+    }
+
+
+    // Task 6 - Search contact by ID
     int searchid = 102;
 
     User result = searchcontact(searchid);
 
-    if(result != null){
-        System.out.println("contact found:");
-        System.out.println(result);
-    }
-    else {
+    if (result != null) {
+
+        System.out.println("\ncontact found:");
+
+        System.out.println("ID: " + result.id);
+
+        System.out.println("Username: " + result.username);
+
+    } else {
+
         System.out.println("contact not found");
     }
+
 }
 }
+
+
+
