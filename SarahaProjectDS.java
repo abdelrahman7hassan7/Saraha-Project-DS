@@ -64,6 +64,9 @@ static void sendMessage(int id,int senderid,int receiverid,String content){
 
 if(receiver != null){
     receiver.received.add(message);
+
+    // Add sender to receiver's contacts
+    receiver.contacts.add(senderid);
 }
 
     System.out.println("Message sent successfully.");
@@ -116,19 +119,101 @@ static User searchcontact(int searchid){
     }
     return null;
 }
-//task7 - sort contacts by number of messages
-static void sortcontactsbymessages(){
-      Collections.sort (contacts,new Comparator<User>(){
-        @Override 
-        public int compare(User u1,User u2){
-           int count1 = u1.sent.size() + u1.received.size();
-           int count2 = u2.sent.size() + u2.received.size();
-           return Integer.compare(count2,count1);
-        }
-    });
+// Task 6 - Search contact in logged user's contacts
 
+static User searchMyContact(int loggedUserId, int searchId){
 
+    User loggedUser = searchcontact(loggedUserId);
+
+    if(loggedUser == null){
+        return null;
+    }
+
+    if(!loggedUser.contacts.contains(searchId)){
+        return null;
+    }
+
+    return searchcontact(searchId);
 }
+// Task 7 - Count messages between two users
+static int countMessagesBetween(int user1, int user2) {
+
+    int count = 0;
+
+    for (Message message : allMessages) {
+
+        if ((message.senderId == user1 && message.receiverId == user2) ||
+            (message.senderId == user2 && message.receiverId == user1)) {
+
+            count++;
+        }
+    }
+
+    return count;
+}
+//task7 - sort contacts by number of messages
+// Task 7 - Sort logged user's contacts by messages
+static void sortMyContactsByMessages(int loggedUserId) {
+
+    User loggedUser = searchcontact(loggedUserId);
+
+    if (loggedUser == null) {
+        System.out.println("User not found.");
+        return;
+    }
+
+    ArrayList<User> myContacts = new ArrayList<>();
+
+    for (int contactId : loggedUser.contacts) {
+
+        User contact = searchcontact(contactId);
+
+        if (contact != null) {
+            myContacts.add(contact);
+        }
+    }
+
+    myContacts.sort((u1, u2) ->
+        Integer.compare(
+            countMessagesBetween(loggedUserId, u2.id),
+            countMessagesBetween(loggedUserId, u1.id)
+        )
+    );
+
+    System.out.println("\nMy contacts sorted by number of messages:");
+
+    for (User contact : myContacts) {
+
+        int total = countMessagesBetween(loggedUserId, contact.id);
+
+        System.out.println(contact.username + " : " + total + " messages");
+    }
+}
+
+// Task 8 - View all sent messages from latest to oldest
+
+static void displaySentMessages(int userId) {
+
+    User user = searchcontact(userId);
+
+    if (user == null) {
+        System.out.println("User not found.");
+        return;
+    }
+
+    if (user.sent.isEmpty()) {
+        System.out.println("No sent messages available.");
+        return;
+    }
+
+    System.out.println("\nSent messages (Latest to Oldest):");
+
+    for (int i = user.sent.size() - 1; i >= 0; i--) {
+
+        System.out.println(user.sent.get(i));
+    }
+}
+
 
 public static void main(String[] args) {
 
@@ -167,39 +252,34 @@ public static void main(String[] args) {
     displayMessages();
 
 
-    // Task 7 - Sort contacts by number of messages
-    sortcontactsbymessages();
+ // Task 7 - Sort my contacts
+  sortMyContactsByMessages(102);
 
-    System.out.println("\nContacts sorted by number of messages:");
+// Task 6 - Search Contact
 
-    for (User user : contacts) {
+int loggedUserId = 102;
+int searchId = 101;
 
-        int totalMessages = user.sent.size() + user.received.size();
+User result = searchMyContact(loggedUserId, searchId);
 
-        System.out.println(user.username + " : " + totalMessages + " messages");
-    }
+if(result != null){
 
+    System.out.println("\nContact found:");
 
-    // Task 6 - Search contact by ID
-    int searchid = 102;
+    System.out.println("ID: " + result.id);
+    System.out.println("Username: " + result.username);
 
-    User result = searchcontact(searchid);
+} else {
 
-    if (result != null) {
+    System.out.println("\nContact NOT FOUND");
+}
+    // Task 8 - Display sent messages
 
-        System.out.println("\ncontact found:");
+System.out.println("\nTask 8:");
 
-        System.out.println("ID: " + result.id);
-
-        System.out.println("Username: " + result.username);
-
-    } else {
-
-        System.out.println("contact not found");
-    }
+displaySentMessages(101);
 
 }
 }
-
 
 
