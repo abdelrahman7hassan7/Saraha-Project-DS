@@ -49,7 +49,7 @@ public class SarahaProjectDS {
     static ArrayList<Message> allMessages = new ArrayList<>();
     static ArrayList<User> contacts = new ArrayList<>();
     private LinkedList<User> users = new LinkedList<>();
-    private int nextId = 1;
+    /*private int nextId = 1;*/
 
 //Bodda
     private static final String USERS_FILE = "users.txt";
@@ -367,7 +367,11 @@ public class SarahaProjectDS {
         try (BufferedReader br = new BufferedReader(new FileReader(MSGS_FILE))) {
             String line;
             while ((line = br.readLine()) != null) {
-                String[] p = line.split("\\|", 5);            // id|from|to|time|text
+                String record = line.replace("\uFEFF", "").trim();
+                if (record.equals("v2") || record.startsWith("v2|")) {
+                    continue;
+                }
+                String[] p = record.split("\\|", 5);          // id|from|to|time|text
                 Message m = new Message(Integer.parseInt(p[0]), Integer.parseInt(p[1]),
                         Integer.parseInt(p[2]), Long.parseLong(p[3]), p[4]);
                 messages.put(m.id, m);
@@ -382,7 +386,16 @@ public class SarahaProjectDS {
             String line;
             while ((line = br.readLine()) != null) {
                 String[] p = line.split("\\|");               // userId|msgId (oldest first)
-                usersById.get(Integer.parseInt(p[0])).favorites.addLast(messages.get(Integer.parseInt(p[1])));
+                int userId = Integer.parseInt(p[0]);
+                int messageId = Integer.parseInt(p[1]);
+                User user = usersById.get(userId);
+                Message message = messages.get(messageId);
+                if (user == null || message == null) {
+                    System.err.println("Skipping stale favorite reference (user " + userId
+                            + ", message " + messageId + ").");
+                    continue;
+                }
+                user.favorites.addLast(message);
             }
         } catch (IOException e) {
         }
@@ -491,7 +504,7 @@ public class SarahaProjectDS {
                     }
                     case "5": {
                         System.out.print("Contact ID: ");
-                        boolean ok = app.searchContact(Integer.parseInt(in.nextLine().trim())) != null;
+                        boolean ok = SarahaProjectDS.searchContact(Integer.parseInt(in.nextLine().trim())) != null;
                         System.out.println(ok ? "Found." : "NOT FOUND");
                         break;
                     }
