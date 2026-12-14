@@ -29,6 +29,7 @@ class Message {
 class User {
 
     final int id;
+    
     final String username, password;
     final Set<Integer> contacts = new LinkedHashSet<>();   // contact IDs
     final List<Message> sent = new ArrayList<>();          // last element = latest (acts as undo stack)
