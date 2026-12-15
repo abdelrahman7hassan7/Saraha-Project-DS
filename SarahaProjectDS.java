@@ -159,7 +159,7 @@ public class SarahaProjectDS {
     /* 8-9: view messages */
     List<Message> sentLatestFirst(User loggedUser) {
         List<Message> list = new ArrayList<>(loggedUser.sent);
-        Collections.reverse(list);
+        Collections.reverse(list);// last element = latest
         return list;
     }
 
@@ -185,7 +185,7 @@ public class SarahaProjectDS {
     }
 
     boolean removeOldestFavorite(User loggedUser) {
-        return loggedUser.favorites.pollFirst() != null;
+        return loggedUser.favorites.pollFirst() != null; //bring first element and remove it from the deque
     }
 
 //Hanan
@@ -195,12 +195,13 @@ public class SarahaProjectDS {
 
         Message message = new Message(id, senderid, receiverid, System.currentTimeMillis(), content);
 
-        sentMessages.push(message);
-        allMessages.add(message);
+        sentMessages.push(message); // Push the message onto the stack for undo functionality
+        allMessages.add(message);// Add the message to the list of all messages
 
         User sender = searchContact(senderid);
 
         if (sender != null) {
+
             sender.sent.add(message);
         }
         User receiver = searchContact(receiverid);
@@ -216,7 +217,7 @@ public class SarahaProjectDS {
     }
 
 //last send message
-    static void undoLast() {
+    static void undoLast() {// Undo the last sent message
         if (sentMessages.isEmpty()) {
             System.out.println("no messages to undo");
             return;
@@ -239,7 +240,7 @@ public class SarahaProjectDS {
         System.out.println("Message undone successfully");
         System.out.println("deleted: " + lastMessage.text);
     }
-//display message
+//display message //show all messages
 
     static void displayMessages() {
         if (allMessages.isEmpty()) {
