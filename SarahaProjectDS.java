@@ -3,10 +3,6 @@
 import java.io.*;
 import java.util.*;
 import javax.swing.*;
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
-
-import java.awt.FlowLayout;
 
 class Message {
 
@@ -455,142 +451,11 @@ public class SarahaProjectDS {
     }
 
     public static void main(String[] args) {
-<<<<<<< HEAD
         SwingUtilities.invokeLater(() -> {
             SarahaProjectDS app = new SarahaProjectDS();
             app.load();
             new SarahaGUI(app).showLogin();
         });
-=======
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
-
-        SarahaProjectDS app = new SarahaProjectDS();
-        app.load();
-        Scanner in = new Scanner(System.in);
-        User loggedUser = null;
-
-        while (loggedUser == null) {
-            System.out.println("\n1) Register  2) Login  0) Exit");
-            String c = in.nextLine().trim();
-            if (c.equals("0")) {
-                app.save();
-                return;
-            }
-            if (!c.equals("1") && !c.equals("2")) {
-                continue;
-            }
-            System.out.print("Username: ");
-            String name = in.nextLine().trim();
-            System.out.print("Password: ");
-            String pass = in.nextLine().trim();
-            loggedUser = c.equals("1") ? app.register(name, pass) : app.login(name, pass);
-            if (loggedUser == null) {
-                System.out.println("Failed (name taken or wrong credentials).");
-            } else {
-                System.out.println("Welcome! Your ID is " + loggedUser.id);
-            }
-        }
-
-        boolean running = true;
-        while (running) {
-            System.out.println("\n--- Menu (ID " + loggedUser.id + ") ---");
-            System.out.println("1) Send message        2) Undo last sent");
-            System.out.println("3) Add contact         4) Remove contact");
-            System.out.println("5) Search contact      6) Contacts by #messages");
-            System.out.println("7) Sent (latest first) 8) Received from contact");
-            System.out.println("9) Add favorite       10) Remove oldest favorite");
-            System.out.println("11) View favorites     0) Save & exit");
-            String c = in.nextLine().trim();
-            try {
-                switch (c) {
-                    case "1": {
-                        System.out.print("To ID: ");
-                        int to = Integer.parseInt(in.nextLine().trim());
-                        System.out.print("Message: ");
-                        System.out.println(app.sendMessage(loggedUser, to, in.nextLine()) ? "Sent." : "User not found.");
-                        break;
-                    }
-                    case "2":
-                        System.out.println(app.undoLast(loggedUser) ? "Last message undone." : "Nothing to undo.");
-                        break;
-                    case "3": {
-                        System.out.print("User ID: ");
-                        boolean ok = app.addContact(loggedUser, Integer.parseInt(in.nextLine().trim()));
-                        System.out.println(ok ? "Contact added." : "Not allowed (they must message you first).");
-                        break;
-                    }
-                    case "4": {
-                        System.out.print("Contact ID: ");
-                        boolean ok = app.removeContact(loggedUser, Integer.parseInt(in.nextLine().trim()));
-                        System.out.println(ok ? "Removed (messages kept)." : "NOT FOUND");
-                        break;
-                    }
-                    case "5": {
-                        System.out.print("Contact ID: ");
-                        boolean ok = SarahaProjectDS.searchContact(Integer.parseInt(in.nextLine().trim())) != null;
-                        System.out.println(ok ? "Found." : "NOT FOUND");
-                        break;
-                    }
-                    case "6":
-                        for (int id : app.contactsSortedByMessages(loggedUser)) {
-                            System.out.println("ID " + id + " - " + app.countBetween(loggedUser, id) + " messages");
-                        }
-                        break;
-                    case "7":
-                        for (Message m : app.sentLatestFirst(loggedUser)) {
-                            printMsg(m, true);
-                        }
-                        break;
-                    case "8": {
-                        System.out.print("Contact ID: ");
-                        for (Message m : app.receivedFrom(loggedUser, Integer.parseInt(in.nextLine().trim()))) {
-                            printMsg(m, false);
-                        }
-                        break;
-                    }
-                    case "9": {
-                        System.out.print("Message #: ");
-                        boolean ok = app.addFavorite(loggedUser, Integer.parseInt(in.nextLine().trim()));
-                        System.out.println(ok ? "Added to favorites." : "Invalid message or already a favorite.");
-                        break;
-                    }
-                    case "10":
-                        System.out.println(app.removeOldestFavorite(loggedUser) ? "Oldest favorite removed." : "No favorites.");
-                        break;
-                    case "11":
-                        for (Message m : loggedUser.favorites) {
-                            printMsg(m, false);
-                        }
-                        break;
-                    case "0":
-                        running = false;
-                        break;
-                    default:
-                        System.out.println("Invalid choice.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a number.");
-            }
-        }
-        app.save();
-        System.out.println("Saved. Bye!");
->>>>>>> c5eac2f215a66278528b88163898671b6711c9f9
         /*// Add contacts first
         contacts.add(new User(101, "hanan", "1234"));
         contacts.add(new User(102, "mona", "6789"));
