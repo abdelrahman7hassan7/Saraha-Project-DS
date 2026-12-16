@@ -54,9 +54,10 @@ public class SarahaProjectDS {
     /*private int nextId = 1;*/
 
 //Bodda
-    private static final String USERS_FILE = "users.txt";
-    private static final String MSGS_FILE = "messages.txt";
-    private static final String FAVS_FILE = "favorites.txt";
+    private static final File DATA_DIR = new File(System.getenv().getOrDefault("SARAHA_DATA_DIR", "."));
+    private static final File USERS_FILE = new File(DATA_DIR, "users.txt");
+    private static final File MSGS_FILE = new File(DATA_DIR, "messages.txt");
+    private static final File FAVS_FILE = new File(DATA_DIR, "favorites.txt");
 
     private final Map<Integer, User> usersById = new HashMap<>();
     private final Map<String, User> usersByName = new HashMap<>();
@@ -358,6 +359,7 @@ public class SarahaProjectDS {
         }
     }*/
     void load() {
+        DATA_DIR.mkdirs();
         try (BufferedReader br = new BufferedReader(new FileReader(USERS_FILE))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -413,6 +415,7 @@ public class SarahaProjectDS {
     }
 
     void save() {
+        DATA_DIR.mkdirs();
         try (PrintWriter pw = new PrintWriter(new FileWriter(USERS_FILE))) {
             for (User u : usersById.values()) {
                 StringJoiner sj = new StringJoiner(",");
