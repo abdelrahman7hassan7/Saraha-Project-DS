@@ -1,0 +1,12 @@
+services:
+  saraha:
+    build:
+      context: /mnt/Boody/boody/Saraha
+    restart: unless-stopped
+    ports:
+      - "9080:9080"
+    volumes:
+      - /mnt/mnt/boody/boody/Saraha:/data
+    environment:
+      PORT: "9080"
+      SARAHA_DATA_DIR: /data
