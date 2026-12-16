@@ -32,7 +32,7 @@ public class SarahaGUI {
             new SarahaGUI(app).showLogin();
         });
     }
-
+    
     void showLogin() {
         JPanel panel = new JPanel(new GridLayout(0, 1, 8, 8));
         panel.setBorder(BorderFactory.createEmptyBorder(30, 30, 30, 30));
